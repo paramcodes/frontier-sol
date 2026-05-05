@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #e0e0e0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jetbrains-mono);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jetbrains-mono), monospace;
+  scroll-behavior: smooth;
+}
+
+.circuit-board-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(0, 255, 136, 0.25) 0,
+      rgba(0, 255, 136, 0.25) 1px,
+      transparent 1px,
+      transparent 42px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 255, 136, 0.18) 0,
+      rgba(0, 255, 136, 0.18) 1px,
+      transparent 1px,
+      transparent 36px
+    );
+}
+
+.wallet-button-shell .wallet-adapter-button {
+  background: #111 !important;
+  border: 1px solid rgba(0, 255, 136, 0.35) !important;
+  color: #00ff88 !important;
+  font-family: var(--font-jetbrains-mono), monospace !important;
+  height: 36px !important;
+  line-height: 36px !important;
+}
+
+.wallet-button-shell .wallet-adapter-button:hover {
+  background: #092318 !important;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #101010;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 136, 0.4);
+  border-radius: 999px;
+}
