@@ -23,8 +23,9 @@ const commandExamples = [
   "send 0.01 SOL to 4Nd1mYfYq2SEsEXAMPLeB8k6KxQkYx2h3b1Yp",
 ];
 
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+const API_BASE_URL = (
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000"
+).replace(/\/+$/, "");
 
 function shortenAddress(address: string) {
   return `${address.slice(0, 4)}...${address.slice(-4)}`;

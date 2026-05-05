@@ -1,5 +1,6 @@
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+const API_BASE_URL = (
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000"
+).replace(/\/+$/, "");
 
 export async function parseIntent(message: string, walletAddress: string) {
   const response = await fetch(`${API_BASE_URL}/parse-intent`, {
@@ -9,7 +10,12 @@ export async function parseIntent(message: string, walletAddress: string) {
   });
 
   if (!response.ok) {
-    throw new Error("Failed to parse intent");
+    const errorBody = await response.json().catch(() => ({}));
+    const message =
+      typeof errorBody?.error === "string"
+        ? errorBody.error
+        : "Failed to parse intent";
+    throw new Error(message);
   }
 
   const data = await response.json();
